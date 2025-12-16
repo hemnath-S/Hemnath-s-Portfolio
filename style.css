@@ -1,0 +1,1205 @@
+:root {
+  --bg-color: #2E004F;
+  /* Deep Dark Purple */
+  --text-color: #000000;
+  --accent-color: #FFD700;
+  /* Yellow */
+  --sticker-color: #00FF00;
+  /* Bright Green */
+  --white: #FFFFFF;
+  --font-display: 'Anton', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --grid-color: rgba(255, 255, 255, 0.2);
+  --logo-bg: #FF0000;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  cursor: none;
+  /* Hide default cursor */
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--white);
+  font-family: var(--font-body);
+  overflow-x: hidden;
+  width: 100vw;
+}
+
+#app {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Custom Cursor */
+.cursor-dot,
+.cursor-dot-outline {
+  position: fixed;
+  top: 0;
+  left: 0;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.cursor-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--white);
+}
+
+.cursor-dot-outline {
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  transition: width 0.2s, height 0.2s;
+  /* Smooth expansion */
+}
+
+/* Hover state for links */
+body.hovering .cursor-dot-outline {
+  width: 60px;
+  height: 60px;
+  background-color: rgba(255, 255, 255, 0.1);
+  border-color: var(--white);
+  mix-blend-mode: difference;
+}
+
+/* Grid Background Pattern */
+.grid-background {
+  position: fixed;
+  /* Fixed so it stays while scrolling */
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: radial-gradient(var(--grid-color) 1px, transparent 1px);
+  background-size: 30px 30px;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* Navigation */
+.nav-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 3rem;
+  /* Wide padding */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 100;
+  background: transparent;
+  /* Transparent header */
+  mix-blend-mode: difference;
+}
+
+.nav-left,
+.nav-right {
+  display: flex;
+  gap: 2rem;
+  /* Spacing between links */
+}
+
+.nav-link {
+  color: #fff;
+  text-decoration: none;
+  font-family: var(--font-display);
+  /* Anton */
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  letter-spacing: 1px;
+  padding: 0.5rem 1rem;
+  border: 1px solid transparent;
+  /* Reserve space */
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+/* Remove old underline */
+.nav-link::after {
+  display: none;
+}
+
+/* RGB Color Cycle Animation */
+@keyframes colorCycle {
+  0% {
+    background-color: #FFD700;
+    border-color: #FFD700;
+    transform: skew(-10deg) scale(1.1) rotate(0deg);
+  }
+
+  25% {
+    background-color: #00FFFF;
+    border-color: #00FFFF;
+    transform: skew(-10deg) scale(1.1) rotate(-2deg);
+  }
+
+  50% {
+    background-color: #FF00FF;
+    border-color: #FF00FF;
+    transform: skew(-10deg) scale(1.1) rotate(0deg);
+  }
+
+  75% {
+    background-color: #00FF00;
+    border-color: #00FF00;
+    transform: skew(-10deg) scale(1.1) rotate(2deg);
+  }
+
+  100% {
+    background-color: #FFD700;
+    border-color: #FFD700;
+    transform: skew(-10deg) scale(1.1) rotate(0deg);
+  }
+}
+
+.nav-link:hover {
+  animation: colorCycle 0.5s infinite linear;
+  /* Rapid cycling */
+  color: #000;
+  /* Keep text black for contrast */
+  box-shadow: 4px 4px 0px #000;
+  z-index: 10;
+}
+
+.logo-box {
+  background-color: var(--logo-bg);
+  padding: 0.5rem 1.2rem;
+  transform: skew(-10deg) rotate(-3deg);
+  box-shadow: 5px 5px 0px rgba(0, 0, 0, 0.3);
+  display: inline-block;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  opacity: 1;
+  /* Safety */
+}
+
+.logo-box:hover {
+  transform: skew(-10deg) rotate(0deg) scale(1.1);
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.3);
+}
+
+
+
+.logo-text {
+  font-family: var(--font-display);
+  font-size: 1.8rem;
+  color: var(--white);
+  font-style: italic;
+  display: block;
+  transform: skew(10deg);
+  line-height: 1;
+}
+
+/* Hero Section */
+.hero-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  z-index: 10;
+  text-align: center;
+  padding-bottom: 5rem;
+  perspective: 1000px;
+  /* For 3D tilt */
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  margin-bottom: 2rem;
+  opacity: 1;
+  /* Safety */
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+/* --- HERO SPLIT TEXT --- */
+.hero-title-container {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  position: relative;
+  /* Allow skew on container to keep parts aligned */
+  transform: skew(-5deg);
+  cursor: none;
+  /* Custom cursor */
+}
+
+.hero-title {
+  font-family: var(--font-display);
+  font-size: clamp(4rem, 18vw, 15rem);
+  line-height: 0.85;
+  color: var(--text-color);
+  text-transform: uppercase;
+  font-style: italic;
+  text-shadow:
+    3px 3px 0px var(--accent-color),
+    6px 6px 0px var(--accent-color);
+  margin: 0;
+  letter-spacing: -2px;
+  opacity: 1;
+  /* Safety */
+  will-change: transform;
+  transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Skew parts away slightly on hover */
+.hero-title-container:hover .left-part {
+  transform: translateX(-10px);
+}
+
+.hero-title-container:hover .right-part {
+  transform: translateX(10px);
+}
+
+.interactive-letter {
+  display: inline-block;
+  transition: color 0.3s ease, transform 0.3s ease;
+  cursor: none;
+  /* Keep custom cursor */
+}
+
+.interactive-letter:hover {
+  color: var(--accent-color);
+  transform: scale(1.1) translateY(-10px);
+}
+
+/* --- LETTER INFO DISPLAY (INLINE STYLE) --- */
+#letter-info-display {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+  z-index: 20;
+  white-space: nowrap;
+  opacity: 0;
+  visibility: hidden;
+  /* Mix blend mode for cool overlay? */
+  mix-blend-mode: normal;
+}
+
+.info-title {
+  color: var(--accent-color);
+  /* Yellow */
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.8vw, 1.5rem);
+  /* Smaller to fit gap */
+  text-transform: uppercase;
+  font-style: italic;
+  position: relative;
+  z-index: 2;
+  margin-bottom: 8rem;
+  /* Added gap below tech stack */
+}
+
+/* Spacer */
+.section-spacer {
+  height: 15vh;
+  /* Increased gap */
+  width: 100%;
+}
+
+.big-statement {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 5rem);
+  /* Reduced size */
+  line-height: 1;
+  text-transform: uppercase;
+  font-style: italic;
+  margin-bottom: 3rem;
+  font-weight: 900;
+  text-align: left;
+  letter-spacing: -1px;
+}
+
+.text-outline {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.8);
+}
+
+.text-yellow {
+  color: var(--accent-color);
+  /* Solid Yellow */
+}
+
+/* Hide description for now as we want "full form" inline focus */
+.info-desc {
+  display: none;
+}
+
+.word-cycler {
+  display: flex;
+  flex-direction: column;
+  /* Logic handled by GSAP or CSS animation */
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 3vw, 2.5rem);
+  color: var(--accent-color);
+  /* Yellow text inside */
+  line-height: 1;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.word-cycler span {
+  display: block;
+  /* Only see one at a time */
+}
+
+/* HOVER STICKER */
+.hover-sticker {
+  position: absolute;
+  top: -20px;
+  right: -20px;
+  background-color: var(--sticker-color);
+  /* Bright Green */
+  color: var(--text-color);
+  padding: 5px 10px;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  transform: rotate(15deg);
+  pointer-events: none;
+  opacity: 0;
+  transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 20;
+  border: 2px solid var(--text-color);
+  box-shadow: 3px 3px 0px var(--text-color);
+}
+
+/* Show sticker when NOT hovering? Or show when hovering? 
+   Ref says "HOVER OVER!" usually implying "Hover me to see effect".
+   So let's show it by default and hide or animate it on hover.
+*/
+.hero-title-container:hover .hover-sticker {
+  opacity: 0;
+  /* Hide when effect is active */
+  transform: rotate(45deg) scale(0.5);
+}
+
+/* Initial visible state for sticker */
+.hero-title-container .hover-sticker {
+  opacity: 1;
+  animation: floating 2s ease-in-out infinite;
+}
+
+@keyframes floating {
+  0% {
+    transform: rotate(15deg) translateY(0px);
+  }
+
+  50% {
+    transform: rotate(15deg) translateY(-10px);
+  }
+
+  100% {
+    transform: rotate(15deg) translateY(0px);
+  }
+}
+
+.period {
+  color: var(--text-color);
+  display: inline-block;
+}
+
+.description {
+  margin-top: 4rem;
+  font-size: 1.5rem;
+  /* Bigger as requested */
+  max-width: 600px;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.8);
+  font-weight: 500;
+  opacity: 1;
+  /* Safety */
+}
+
+.highlight {
+  color: var(--white);
+  font-weight: 700;
+}
+
+/* --- WORK SECTION --- */
+.work-section {
+  padding: 10rem 5%;
+  z-index: 10;
+  position: relative;
+  /* background-color: var(--bg-color); */
+  /* Ensure cover - Handled by JS */
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 5rem;
+  /* Make it HUGE */
+  letter-spacing: -2px;
+  margin-top: 5rem;
+  /* Push it down away from the line */
+  margin-bottom: 5rem;
+  color: var(--white);
+  /* Bright white */
+  text-transform: uppercase;
+  opacity: 1;
+  padding-left: 2rem;
+  /* Align with content padding */
+}
+
+.work-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  padding: 3rem 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+  cursor: none;
+  /* Let custom cursor handle hints */
+}
+
+.work-item:hover {
+  padding-left: 20px;
+  background-color: rgba(255, 255, 255, 0.05);
+  border-color: var(--accent-color);
+}
+
+.work-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.work-num {
+  font-size: 0.9rem;
+  color: var(--accent-color);
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display);
+}
+
+.work-title {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+  font-style: italic;
+  color: var(--white);
+  margin-bottom: 0.5rem;
+}
+
+.work-cat {
+  font-size: 0.8rem;
+  opacity: 0.6;
+  letter-spacing: 1px;
+}
+
+.work-arrow {
+  font-size: 3rem;
+  font-family: var(--font-display);
+  color: var(--accent-color);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: all 0.3s ease;
+}
+
+.work-item:hover .work-arrow {
+  opacity: 1;
+  transform: rotate(0deg) translate(-10px, 0);
+}
+
+/* --- ABOUT SECTION --- */
+.about-section {
+  padding: 10rem 0;
+  z-index: 10;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-content {
+  padding: 0 5%;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* --- NEW ABOUT SECTION STYLES --- */
+
+.about-header-group {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.diamond-icon {
+  width: 3rem;
+  height: 3rem;
+  background-color: #D400AA;
+  /* Hot Pink */
+  transform: rotate(45deg);
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.5);
+}
+
+.diamond-i.tech-stand {
+  width: 100px;
+  height: 30px;
+  background: #000;
+  margin-top: -10px;
+  /* Connect to card */
+  /* Remove rotation/skew for straight line */
+  transform: none;
+  border-radius: 4px;
+  position: relative;
+  z-index: 1;
+}
+
+.about-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 6vw, 6rem);
+  text-transform: uppercase;
+  margin: 0;
+  line-height: 1;
+}
+
+.highlight-name {
+  background-color: var(--accent-color);
+  /* Yellow */
+  color: var(--text-color);
+  padding: 0 10px;
+  display: inline-block;
+  transform: skew(-5deg);
+}
+
+.bio-text {
+  font-size: 1.1rem;
+  max-width: 800px;
+  line-height: 1.6;
+  margin-bottom: 2rem;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.bio-subtext {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.6);
+  margin-bottom: 1rem;
+  font-family: var(--font-body);
+}
+
+.tag-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  align-items: center;
+}
+
+.about-tag {
+  font-family: var(--font-display);
+  font-size: 1.2rem;
+  padding: 0.5rem 1rem;
+  text-transform: uppercase;
+  font-weight: 700;
+  transform: rotate(-2deg);
+  transition: transform 0.3s ease;
+  display: inline-block;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+}
+
+.about-tag:hover {
+  transform: rotate(0deg) scale(1.05);
+  z-index: 2;
+}
+
+/* Color Variants */
+.tag-yellow {
+  background-color: var(--accent-color);
+  color: var(--text-color);
+  box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.1);
+}
+
+.tag-pink {
+  background-color: #D400AA;
+  color: var(--white);
+  transform: rotate(1deg);
+  /* Slight variation */
+  box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.1);
+}
+
+.tag-purple {
+  background-color: #9D00FF;
+  color: var(--white);
+  transform: rotate(-1deg);
+  box-shadow: 3px 3px 0px rgba(255, 255, 255, 0.1);
+}
+
+/* HOBBY TAGS - BLOCK STYLE */
+.tag-green {
+  background-color: #00FF00;
+  /* Bright Green */
+  color: #000;
+  font-size: 1.5rem;
+  /* Smaller as requested */
+  padding: 0.8rem 1.5rem;
+  transform: rotate(-2deg);
+  box-shadow: 5px 5px 0px #000;
+  width: fit-content;
+  margin-bottom: 0.5rem;
+  border: none;
+}
+
+.tag-green:hover {
+  transform: rotate(0deg) scale(1.05);
+  box-shadow: 6px 6px 0px #000;
+}
+
+.vertical-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  margin-top: 2rem;
+  align-items: flex-start;
+  /* Align to left as requested */
+}
+
+
+.marque.section-spacer {
+  height: 2rem;
+  width: 100%;
+}
+
+.marquee-container {
+  width: 100%;
+  background: transparent;
+  /* Removed Yellow Background */
+  padding: 1rem 0;
+  margin-top: 2rem;
+  overflow: hidden;
+  position: relative;
+  z-index: 2;
+}
+
+.marquee-content {
+  white-space: nowrap;
+  padding: 1rem 0;
+  font-family: var(--font-display);
+  font-size: 3rem;
+  color: var(--accent-color);
+  /* Yellow Text */
+  font-weight: 900;
+  text-transform: uppercase;
+  animation: marquee 20s linear infinite;
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+/* --- CONTACT SECTION --- */
+/* Hero Section */
+.hero-section {
+  height: 90vh;
+  /* Reduced height to pull tech stack up */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  padding: 0 5%;
+}
+
+.hero-title-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  /* Space between HEM and NATH */
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.hero-title {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(4rem, 15vw, 15rem);
+  line-height: 0.9;
+  margin: 0;
+  display: flex;
+  /* important for suffixes */
+  align-items: baseline;
+}
+
+.interactive-letter {
+  position: relative;
+  cursor: pointer;
+  color: #000;
+  /* Black Fill */
+  -webkit-text-stroke: 2px var(--accent-color);
+  /* Yellow Stroke to pop on Purple */
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: baseline;
+}
+
+/* Main Letter Hover - Handled by GSAP now */
+.interactive-letter:hover {
+  /* Logic moved to JS for consistency */
+  cursor: none;
+}
+
+/* Suffix Handling */
+/* Suffix Handling - JS Controlled */
+.suffix {
+  font-family: 'Anton', sans-serif;
+  font-size: 0.25em;
+  /* Compact size */
+  color: #fff;
+  -webkit-text-stroke: 1px #000;
+
+  /* Absolute position */
+  position: absolute;
+  left: 85%;
+  /* Overlap slightly for compactness */
+  bottom: 12%;
+
+  opacity: 0;
+  white-space: nowrap;
+  pointer-events: none;
+  margin-left: 0;
+  /* Tightness */
+
+  font-weight: 700;
+  display: inline-block;
+  will-change: opacity, transform;
+  z-index: 999;
+  /* Ensure it's on top */
+}
+
+/* Remove CSS hover effects for suffix - handled by GSAP */
+.interactive-letter:hover .suffix {
+  /* No CSS changes */
+}
+
+/* Remove separate info display styles as they are replaced */
+#letter-info-display {
+  display: none;
+}
+
+/* Contact Section */
+.contact-section {
+  min-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background-color: transparent;
+  padding: 4rem 2rem;
+  position: relative;
+  text-align: center;
+}
+
+.contact-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  z-index: 5;
+}
+
+.contact-label {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(1.5rem, 3vw, 3rem);
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.5);
+  letter-spacing: 4px;
+  margin-bottom: 1rem;
+  /* Clean spacing */
+  text-transform: uppercase;
+  font-style: italic;
+  white-space: nowrap;
+  pointer-events: none;
+  /* Let clicks pass through if overlapping */
+}
+
+.massive-contact-link {
+  font-family: 'Anton', sans-serif;
+  font-size: clamp(4rem, 15vw, 15rem);
+  line-height: 0.9;
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  /* Bouncy ease */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+}
+
+/* Hover Animation */
+.massive-contact-link:hover {
+  transform: scale(1.05) skewX(-5deg);
+  color: var(--accent-color);
+  /* Yellow */
+  text-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+}
+
+.contact-wrapper:hover .contact-label {
+  color: #fff;
+  /* Fill label on hover/active */
+  -webkit-text-stroke: 0px;
+  text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.footer-links {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  /* Fix vertical alignment */
+  margin-top: 4rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  padding-top: 3rem;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.social-link {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--white);
+  text-decoration: none;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  position: relative;
+  overflow: visible;
+  /* visible overflow for shadow/transform */
+  cursor: pointer;
+  letter-spacing: 1px;
+  line-height: 1.2;
+  display: flex;
+  flex-direction: column;
+  /* Stack Vertical */
+  align-items: center;
+  gap: 1rem;
+}
+
+.link-icon {
+  width: 4rem;
+  /* Big Icons */
+  height: 4rem;
+  margin-bottom: 2px;
+  transition: transform 0.3s ease;
+}
+
+.social-link:hover .link-icon {
+  transform: scale(1.1);
+}
+
+.social-link:hover {
+  color: var(--accent-color);
+}
+
+/* Stylish Phone Text Reveal */
+.phone-container {
+  /* Inherits social-link styles */
+}
+
+.phone-text-reveal {
+  display: grid;
+  grid-template-areas: "stack";
+  height: 1.8rem;
+  overflow: hidden;
+  position: relative;
+  width: fit-content;
+}
+
+.phone-label,
+.phone-number {
+  grid-area: stack;
+  display: block;
+  transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  white-space: nowrap;
+  text-align: center;
+  width: 100%;
+}
+
+.phone-label {
+  transform: translateY(0);
+  color: var(--white);
+}
+
+.phone-number {
+  color: var(--accent-color);
+  font-family: 'Inter', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  transform: translateY(100%);
+}
+
+/* Trigger on parent hover */
+.phone-container:hover .phone-label {
+  transform: translateY(-100%);
+}
+
+.phone-container:hover .phone-number {
+  transform: translateY(0);
+}
+
+/* --- TECH STACK HEADER --- */
+.tech-header {
+  padding: 0 5%;
+  margin-bottom: 3rem;
+  /* Space before marquee */
+}
+
+.tech-title {
+  font-family: var(--font-display);
+  font-size: clamp(3rem, 8vw, 7rem);
+  color: #000;
+  /* Matching reference (Black) */
+  -webkit-text-stroke: 2px var(--white);
+  /* Added stroke for visibility per request */
+  text-transform: uppercase;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.highlight-use {
+  background-color: #66FF66;
+  /* Neon Green */
+  color: #000;
+  /* Black text */
+  padding: 0.2rem 1rem;
+  -webkit-text-stroke: 0;
+  /* No stroke on box text */
+  box-shadow: 8px 8px 0px #000;
+  /* Pop effect */
+  display: inline-block;
+  transform: rotate(-2deg);
+  /* Casual tilt */
+}
+
+/* --- TECH STACK SECTION --- */
+
+.footer-copy {
+  text-align: center;
+  margin-top: 4rem;
+  /* Moved below as requested */
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  padding-bottom: 2rem;
+}
+
+.tech-section {
+  /* background-color: #D400AA; */
+  /* Hot Pink - Handled by JS */
+  padding: 5rem 0;
+  overflow: hidden;
+  position: relative;
+  border-bottom: 2px solid #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  /* Diagonal separation? Maybe later. Standard section for now. */
+}
+
+/* Decorative Triangles from image could be pseudo elements, 
+   but keeping it simple first. */
+
+.tech-header {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 4rem);
+  text-transform: uppercase;
+  color: #000;
+  /* Black text on pink */
+  margin-bottom: 4rem;
+  letter-spacing: -1px;
+  position: relative;
+  z-index: 2;
+  text-align: center;
+}
+
+.highlight-block {
+  background-color: #8CFF9D;
+  /* Light Green */
+  color: #000;
+  padding: 0 10px;
+  box-shadow: 5px 5px 0px #000;
+  display: inline-block;
+}
+
+.marquee-wrapper {
+  width: 100%;
+  overflow: hidden;
+  position: relative;
+  padding: 2rem 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 6rem;
+  /* More breathing room for big icons */
+  animation: scroll 20s linear infinite;
+  padding: 0 4rem;
+}
+
+.marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@keyframes scroll {
+  0% {
+    transform: translateX(0);
+  }
+
+  100% {
+    transform: translateX(-50%);
+  }
+
+  /* Halfway because of duplication */
+}
+
+/* Tech Item with Stand */
+.tech-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 200px;
+  /* Wider for bigger logos */
+  flex-shrink: 0;
+}
+
+.tech-card {
+  background-color: transparent;
+  width: 100%;
+  height: 160px;
+  /* Taller card */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: -15px;
+  /* Overlap stand slightly */
+  z-index: 2;
+  padding: 0;
+  transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  position: relative;
+}
+
+/* Hover Effect: Levitate & Glow */
+/* Hover Effect: Levitate & Glow */
+.tech-item:hover .tech-card {
+  transform: translateY(-15px) scale(1.05);
+  filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.6));
+}
+
+.tech-card img {
+  width: 8rem;
+  /* DOUBLE SIZE as requested */
+  height: 8rem;
+  margin-bottom: 1rem;
+  transition: transform 0.3s ease;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
+  /* Pop off bg */
+}
+
+.tech-item:hover .tech-card img {
+  transform: scale(1.1) rotate(5deg);
+}
+
+.tech-card span {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 1rem;
+  color: var(--white);
+  text-shadow: 2px 2px 0px #000;
+  margin-top: 5px;
+}
+
+.tech-stand {
+  width: 80%;
+  /* Smaller than card */
+  height: 40px;
+  background-color: #000;
+  clip-path: polygon(15% 0, 85% 0, 100% 100%, 0% 100%);
+  position: relative;
+  z-index: 1;
+}
+
+/* Holographic Beam */
+.tech-stand::before {
+  content: '';
+  position: absolute;
+  bottom: 30px;
+  /* Inside stand top */
+  width: 100%;
+  left: 0;
+  height: 0;
+  /* Grow on hover */
+  background: linear-gradient(to top, rgba(255, 255, 255, 0.4), transparent);
+  clip-path: polygon(20% 100%, 80% 100%, 100% 0%, 0% 0%);
+  /* Wide top, narrow bottom */
+  opacity: 0;
+  transition: all 0.3s ease;
+  pointer-events: none;
+  z-index: 0;
+  /* Behind card */
+  transform-origin: bottom center;
+}
+
+.tech-item:hover .tech-stand::before {
+  height: 120px;
+  /* Cover the card distance */
+  opacity: 1;
+  background: linear-gradient(to top, rgba(255, 215, 0, 0.3), transparent);
+  /* Golden glow */
+}
+
+/* Add a heart or symbol to stand like reference? */
+.tech-stand::after {
+  content: '♥';
+  color: rgba(255, 255, 255, 0.3);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 0.8rem;
+  transition: color 0.3s ease;
+}
+
+.tech-item:hover .tech-stand::after {
+  color: var(--accent-color);
+  text-shadow: 0 0 5px var(--accent-color);
+
+  /* Coming Soon Badge */
+  .coming-soon {
+    display: inline-block;
+    font-size: 0.8rem;
+    color: #000;
+    background-color: var(--neon-green);
+    /* Using the highlight color */
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    margin-left: 1rem;
+    vertical-align: middle;
+    font-weight: bold;
+    transform: rotate(-2deg);
+    /* Slight tilt for style */
+    border: 1px solid #000;
+  }
